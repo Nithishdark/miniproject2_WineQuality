@@ -98,3 +98,20 @@ function show(score) {
   requestAnimationFrame(() => result.querySelector(".wine").style.clipPath = `inset(${100 - (score - 2) / 6 * 90}% 0 0 0)`);
   result.scrollIntoView({ block: "nearest" });
 }
+// [min, max, decimal places]
+const RANGES = {
+  "fixed acidity": [6, 11, 1], "volatile acidity": [0.25, 0.85, 2],
+  "citric acid": [0, 0.6, 2], "residual sugar": [1.5, 4, 1],
+  "chlorides": [0.05, 0.12, 3], "free sulfur dioxide": [5, 30, 0],
+  "total sulfur dioxide": [30, 100, 0], "density": [0.994, 0.999, 4],
+  "pH": [3.05, 3.55, 2], "sulphates": [0.45, 0.95, 2], "alcohol": [9, 13, 1]
+};
+
+$("random").addEventListener("click", () => {
+  inputs.forEach(input => {
+    const [min, max, decimals] = RANGES[input.name];
+    input.value = (min + Math.random() * (max - min)).toFixed(decimals);
+    input.removeAttribute("aria-invalid");
+  });
+  clearResult(); // hide the previous prediction
+});
