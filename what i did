@@ -1,0 +1,25 @@
+took the dataset "wine quality" we have to predict the quality of the wine
+first i tried to understand what the dataset says
+      its doesnt make sense as it has too much chemical substances
+      there are few columns like alcohol,citric acid,ph which i know
+      looks like alcohol content make quality better
+      alcohol,sulphates,citric acid,fixed acidity residual sugar has positive correlation
+      remaining columns has negative correlation
+      it has wines mostly with quality of 5,6
+in preprocessing
+      i checked for null values,duplicate values but there none
+      there are outliers, kept them as they be legitimate(may remove them)
+      done feature scaling with StandardScaler ,we need to standardize features
+      divided independent and dependent features
+model selection and training
+     took logistic regression model to perform classification on quality
+     we used pipeline as it makes preprocessing and training easy
+     At first accuracy is 62 and balaAcc is 28
+     it tried logistic regression with balance it got 45 and 40
+     so i picked up k-nearest neighbours
+     first i went with 5 neighbours we got 57
+     so i used gridsearch and found best k value that is 15
+     we got all time best accuracy of 69 and 33
+
+ofcourse frontend and backend will be done by ai
+OUR ASSIGNMENT WAS TO ONLY USE KNN OR LOGISTIC so i stopped with this

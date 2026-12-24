@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WineSense – Wine Quality Predictor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><a class="brand" href="#top">WineSense</a><div><a href="#analyze">Analyze</a><a href="#about">About</a></div></nav>
+
+<header id="top">
+  <div>
+    <h1>Discover the Quality of Your Wine</h1>
+    <p>A Machine Learning model estimates a wine’s quality score from eleven chemical properties.</p>
+    <a class="button" href="#analyze">Analyze Your Wine</a>
+  </div>
+  <svg class="glass" id="glass" viewBox="0 0 200 300" aria-hidden="true">
+    <path class="wine" d="M48 30C38 90 40 160 100 165s62-75 52-135z"/>
+    <path class="rim" d="M45 20C30 100 35 170 100 170s70-70 55-150zM100 170v100M55 275h90"/>
+  </svg>
+</header>
+
+<main>
+<section id="analyze">
+  <h2>Analyze your wine</h2>
+  <p>Enter all eleven values from your lab report.</p>
+  <form id="form" novalidate>
+    <div id="groups"></div>
+    <p id="error" role="alert"></p>
+    <button class="button" id="submit">Predict Wine Quality</button>
+    <button class="button ghost" type="reset">Reset</button>
+  </form>
+  <div id="result" aria-live="polite" hidden></div>
+</section>
+
+<section id="about">
+  <h2>About WineSense</h2>
+  <div class="about">
+    <article><h3>What it does</h3><p>WineSense takes a wine’s measured chemistry and predicts one of six quality classes: 3, 4, 5, 6, 7 or 8.</p></article>
+    <article><h3>How KNN works</h3><p>K-Nearest Neighbors finds the 15 most chemically similar wines in its training data. Their quality scores vote, and closer wines count for more.</p></article>
+    <article><h3>Why chemistry</h3><p>Acidity, sugar, sulfur and alcohol affect taste, balance and stability, so they carry clues about quality.</p></article>
+    <article><h3>How accurate it is</h3><p>Accuracy on a held-out test set was about 69%. It is weaker for rare scores, so treat every result as an experimental estimate.</p></article>
+  </div>
+</section>
+</main>
+<footer>WineSense gives Machine Learning estimates, not laboratory measurements.</footer>
+<script src="script.js"></script>
+</body>
+</html>
